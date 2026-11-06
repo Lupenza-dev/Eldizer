@@ -65,10 +65,15 @@ const ApplicationScreen = () => {
                                 size={24}
                                 color="#1f2937"
                             />
-                            <Text style={styles.cardTitle}>Loan Details</Text>
+                            <Text style={styles.cardTitle}> {data.loan_type == 3 ? "Details" : "Loan Details"}</Text>
                         </View>
                         <View style={styles.cardContent}>
-                            <DetailRow label="Request Amount" value={data.amount} />
+                            {
+                                data.loan_type != 3 && (
+                                    <DetailRow label="Request Amount" value={data.amount} />
+
+                                )
+                            }
                             <DetailRow label="Total Loan Repayment" value={data.loan_amount} />
                             <DetailRow label="Plan" value={data.plan} />
                             <DetailRow label="Single Installment At Maturity" value={data.installment_amount} />

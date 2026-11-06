@@ -43,7 +43,7 @@ const LoanCard = (props) => {
                         />
                     </View>
                     <View style={styles.headerContent}>
-                        <Text style={styles.loanType}>Personal Loan</Text>
+                        <Text style={styles.loanType}>{loan.loan_type == 3 ? "EcoWater" : "Personal Loan"}</Text>
                         <Text style={styles.loanId}>#{loan.loan_code}</Text>
                     </View>
                     <View style={[styles.statusBadge, borderColor]}>
@@ -59,28 +59,67 @@ const LoanCard = (props) => {
                     <View style={styles.detailRow}>
                         <View style={styles.detailItem}>
                             <Text style={styles.detailLabel}>Amount</Text>
-                            <Text style={styles.detailValue}>TZS {loan.amount.toLocaleString()}</Text>
+                            <Text style={styles.detailValue}>TZS {loan.loan_type == 3 ? loan.loan_amount.toLocaleString():loan.loan_amount.toLocaleString() }</Text>
                         </View>
                         <View style={styles.detailItem}>
                             <Text style={styles.detailLabel}>Application Date</Text>
                             <Text style={styles.detailValue}>{loan.application_date}</Text>
                         </View>
+                        <View style={styles.detailItem}>
+                            <Text style={styles.detailLabel}>Bank</Text>
+                            <Text style={styles.detailValue}>{loan.bank_name}</Text>
+                        </View>
                     </View>
                 </View>
 
                 {/* Footer Section */}
-                <View style={styles.footer}>
-                    <View style={styles.totalAmountContainer}>
-                        <Text style={styles.totalAmountLabel}>Total Amount</Text>
-                        <Text style={styles.totalAmountValue}>TZS {loan.loan_amount.toLocaleString()}</Text>
+                {
+                    loan.loan_type !== 3 &&(
+                        <View style={styles.footer}>
+                        <View style={styles.totalAmountContainer}>
+                            <Text style={styles.totalAmountLabel}>Total Amount</Text>
+                            <Text style={styles.totalAmountValue}>TZS {loan.loan_amount.toLocaleString()}</Text>
+                        </View>
+                        <Icon
+                            name="chevron-right"
+                            type="font-awesome"
+                            size={16}
+                            color="#6b7280"
+                        />
                     </View>
-                    <Icon
-                        name="chevron-right"
-                        type="font-awesome"
-                        size={16}
-                        color="#6b7280"
-                    />
-                </View>
+                    )
+                }
+
+                {/* Mandate OTP Section */}
+                {
+                    (loan.mandate_reference && loan.bank_name == "NMB" && loan.mandate_status == "PENDING" ) && (
+                        <View style={styles.mandateSection}>
+                            <View style={styles.mandateInfo}>
+                                <Icon
+                                    name="shield"
+                                    type="font-awesome"
+                                    size={14}
+                                    color="#2563eb"
+                                />
+                                <Text style={styles.mandateText} numberOfLines={1}>Mandate verification required</Text>
+                            </View>
+                            <TouchableOpacity
+                                style={styles.otpButton}
+                                activeOpacity={0.8}
+                                onPress={() => navigation.navigate('BankOtpVerification', { mandate_reference: loan.mandate_reference })}
+                            >
+                                <Icon
+                                    name="key"
+                                    type="font-awesome"
+                                    size={13}
+                                    color="#fff"
+                                />
+                                <Text style={styles.otpButtonText}>OTP</Text>
+                            </TouchableOpacity>
+                        </View>
+                    )
+                }
+
             </View>
         </TouchableOpacity>
     )
@@ -206,5 +245,48 @@ const styles = StyleSheet.create({
         fontSize: 20,
         color: '#111827',
         fontWeight: '700',
+    },
+    mandateSection: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+        backgroundColor: '#eff6ff',
+        borderTopWidth: 1,
+        borderTopColor: '#dbeafe',
+    },
+    mandateInfo: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        flex: 1,
+        marginRight: 8,
+    },
+    mandateText: {
+        fontSize: 12,
+        color: '#1e40af',
+        fontWeight: '500',
+        flexShrink: 1,
+    },
+    otpButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        backgroundColor: '#2563eb',
+        paddingHorizontal: 14,
+        paddingVertical: 8,
+        borderRadius: 20,
+        shadowColor: '#2563eb',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 4,
+        elevation: 2,
+    },
+    otpButtonText: {
+        fontSize: 13,
+        fontWeight: '700',
+        color: '#fff',
+        letterSpacing: 0.5,
     },
 })

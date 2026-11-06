@@ -72,7 +72,7 @@ const OurService = () => {
         <View style={[styles.iconView, { backgroundColor: '#fce7f3' }]}>
           <Image source={require('../assets/ecowater.png')} style={styles.imageStyle} />
         </View>
-        <Text style={styles.serviceText}>Eco Water</Text>
+        <Text style={styles.serviceText}>EcoWater</Text>
       </TouchableOpacity>
 
       <BottomSheet

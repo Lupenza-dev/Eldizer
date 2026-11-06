@@ -228,7 +228,10 @@ console.log('error',error);
   };
 
   const dropdownData = useMemo(
-    () => agents.map((a) => ({ label: a.name, value: a.id.toString() })),
+    () =>
+      agents
+        .filter((a) => a.id != null && a.name != null)
+        .map((a) => ({ label: a.name, value: a.id.toString() })),
     [agents]
   );
 

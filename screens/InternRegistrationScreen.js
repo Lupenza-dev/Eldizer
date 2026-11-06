@@ -22,6 +22,7 @@ const InternRegistrationScreen = () => {
   const [hospitals, setHospitals] = useState([]);
   const [hospitalValue, setHospitalValue] = useState(null);
   const [hospitalId, setHospitalId] = useState(null);
+  const [professionals, setProfessionals] = useState([]);
   const [professional, setProfessional] = useState(null);
   const [nidaNumber, setNidaNumber] = useState(null);
   const [pdfFile, setPdfFile] = useState(null);
@@ -46,14 +47,35 @@ const InternRegistrationScreen = () => {
     });
   };
 
+  const getProfessionals = () => {
+    axios.get(`${BASE_URL}/professionals`, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${userToken}`,
+      }
+    }).then(response => {
+      setProfessionals(response.data.data);
+    }).catch(error => {
+      console.log(error.response);
+    });
+  };
+
   useEffect(() => {
     getHospitals();
+    getProfessionals();
   }, []);
 
   const hospitalData = hospitals.map(item => ({
-    label: item.name + (' (' + item.short_name + ')'),
-    value: item.id.toString(),
+    label: item.name,
+    value: item.id,
   }));
+
+  const professionalData = professionals
+    .filter(item => item.uuid != null && item.name != null)
+    .map(item => ({
+      label: item.name,
+      value: item.name,
+    }));
 
   const formatDateString = (dateString) => {
     const date = new Date(dateString);
@@ -136,6 +158,7 @@ const InternRegistrationScreen = () => {
         name: pdfFile.name || 'document.pdf',
       });
     }
+    console.log(formData);
 
     try {
       const response = await axios.post(`${BASE_URL}/complete-intern-registration`, formData, {
@@ -158,7 +181,7 @@ const InternRegistrationScreen = () => {
     } catch (error) {
       setIsLoading(false);
       errorFunction(error.response?.data?.errors ?? []);
-      console.log(error.response);
+      console.log(error.response.data);
     }
   };
 
@@ -196,14 +219,28 @@ const InternRegistrationScreen = () => {
             />
           </View>
 
-          <FormInput
-            placeholder="e.g. Nurse, Doctor, Lab Tech"
-            label="Professional"
-            value={professional}
-            iconType="font-awesome"
-            iconName="stethoscope"
-            onChangeText={text => setProfessional(text)}
-          />
+          <View style={{ paddingTop: 10 }}>
+            <Text style={styles.textlabel}>Professional</Text>
+            <Dropdown
+              style={styles.dropdown}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.selectedTextStyle}
+              inputSearchStyle={styles.inputSearchStyle}
+              iconStyle={styles.iconStyle}
+              data={professionalData}
+              search
+              maxHeight={300}
+              labelField="label"
+              valueField="value"
+              placeholder="Select Professional"
+              searchPlaceholder="Search..."
+              value={professional}
+              onChange={item => setProfessional(item.value)}
+              renderRightIcon={() => (
+                <AntDesign style={styles.icon} color="black" name="down" size={12} />
+              )}
+            />
+          </View>
 
           <Text style={[styles.textlabel, { paddingTop: 10 }]}>Internship Start Date</Text>
           <View style={styles.dateInput}>

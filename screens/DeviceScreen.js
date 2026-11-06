@@ -67,7 +67,6 @@ const DeviceScreen = () => {
  };
 
  const deviceChunks = chunkArray(deviceData, 2); // Chunk deviceData into rows of 2 devices
-
  return (
    <>
      <HeaderTab title="Devices We Offer" />
@@ -85,7 +84,10 @@ const DeviceScreen = () => {
                {chunk.map((device, j) => (
                  <View key={j} style={styles.deviceCard}>
                    <View style={styles.imageWrapper}>
-                     <Image style={styles.imageStyle} source={{ uri: device.image }} />
+                     <Image
+                       style={styles.imageStyle}
+                       source={{ uri: Array.isArray(device.images) ? device.images[0] : device.images }}
+                     />
                    </View>
                    <View style={styles.cardBody}>
                      <Text style={styles.deviceName} numberOfLines={2}>{device.name}</Text>
@@ -106,13 +108,8 @@ const DeviceScreen = () => {
                      <TouchableOpacity
                        style={styles.buttonContainer}
                        activeOpacity={0.8}
-                       onPress={() => navigation.navigate('LoanApplicationScreen', {
-                         request_amount: device.price - device.initial_deposit,
-                         plan_applied: device.plan,
-                         loan_type: 2,
-                         device_name: device.name,
-                         device_id: device.id,
-                         initial_deposit: device.initial_deposit
+                       onPress={() => navigation.navigate('DeviceLoanApplicationScreen', {
+                         deviceData: device,
                        })}
                      >
                        <Text style={styles.buttonText}>Apply / Purchase</Text>

@@ -14,13 +14,14 @@ const FormInput = (props) => {
         size={18}
         color="#272F3B"
       />
-      <TextInput 
+      <TextInput
       maxLength={props.inputlength ?? null}
-      style={styles.inputView} 
-      autoCorrect={false}  
+      style={styles.inputView}
+      autoCorrect={false}
       placeholder={props.placeholder}
-       onChangeText={props.onChangeText} 
+       onChangeText={props.onChangeText}
        value={props.value ?? null}
+       keyboardType={props.keyboardType ?? 'default'}
        secureTextEntry={props.secureText} />
       </View>
     </View>

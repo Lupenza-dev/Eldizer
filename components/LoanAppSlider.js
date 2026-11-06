@@ -17,7 +17,7 @@ const LoanAppSlider = ({ onApply }) => {
         <View style={styles.subContainer}>
           <View style={styles.upperContainer}>
             <Text style={styles.uppertextHeader}>{t('fast_loan')}</Text>
-            <Text style={styles.upperSubText}>{t('from')} 40,000 - {customer?.customer_type === 2 ? 500000 : 200000}</Text>
+            <Text style={styles.upperSubText}>{t('from')} 40,000 - {customer?.customer_type === 2 ? "1,000,000" : "200,000"}</Text>
           </View>
           <View style={styles.loanValue}>
             <Text style={styles.loanText}>{value.toLocaleString()}</Text>
@@ -29,7 +29,7 @@ const LoanAppSlider = ({ onApply }) => {
           <Slider
             value={value}
             onValueChange={setValue}
-            maximumValue={customer?.customer_type === 2 ? 500000 : 200000}
+            maximumValue={customer?.customer_type === 2 ? 1000000 : 200000}
             minimumValue={40000}
             step={10000}
             minimumTrackTintColor="#FFFFFF"

@@ -3,6 +3,8 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import ProfileScreen from '../screens/ProfileScreen';
 import BottomTabNavigation from './BottomTabNavigation';
 import LoanApplicationScreen from '../screens/LoanApplicationScreen';
+import DeviceLoanApplicationScreen from '../screens/DeviceLoanApplicationScreen';
+import BankOtpVerificationScreen from '../screens/BankOtpVerificationScreen';
 import HomeScreen from '../screens/HomeScreen';
 import LoanScreen from '../screens/LoanScreen';
 import PaymentScreen from '../screens/PaymentScreen';
@@ -65,10 +67,22 @@ const DrawerNavigation = () => {
           <Text style={styles.text}>Back</Text>
         </TouchableOpacity>
       ) }} />
+        <Drawer.Screen name="DeviceLoanApplicationScreen" component={DeviceLoanApplicationScreen} options={{ drawerItemStyle:{display: 'none'},headerTitle:"Device Loan Application"  ,headerLeft: () => (
+        <TouchableOpacity style={styles.container} onPress={() => navigation.goBack()}>
+          <Icon onPress={()=>navigation.goBack()}
+              name="left"
+              type="antdesign"
+              size={22}
+              color="#fff"
+        />
+          <Text style={styles.text}>Back</Text>
+        </TouchableOpacity>
+      ) }} />
         <Drawer.Screen name="LoanScreen" component={LoanScreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="PaymentScreen" component={PaymentScreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="LoanProfilecreen" component={LoanProfilecreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="ApplicationScreen" component={ApplicationScreen} options={{ drawerItemStyle:{display: 'none'} }} />
+        <Drawer.Screen name="BankOtpVerification" component={BankOtpVerificationScreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="ProfileScreen" component={ProfileScreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="CollegeProfileScreen" component={CollegeProfileScreen} options={{ drawerItemStyle:{display: 'none'} }} />
         <Drawer.Screen name="AddressProfileScreen" component={AddressProfileScreen} options={{ drawerItemStyle:{display: 'none'} }} />
