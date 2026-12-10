@@ -92,7 +92,7 @@ const LoanCard = (props) => {
 
                 {/* Mandate OTP Section */}
                 {
-                    (loan.mandate_reference && loan.bank_name == "NMB" && loan.mandate_status == "PENDING" ) && (
+                    (loan.mandate_reference && loan.bank_name == "NMB" && loan.mandate_status == "success" ) && (
                         <View style={styles.mandateSection}>
                             <View style={styles.mandateInfo}>
                                 <Icon

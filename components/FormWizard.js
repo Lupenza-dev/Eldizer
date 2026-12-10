@@ -25,7 +25,7 @@ const FormWizard = () => {
 
   const [expoPushToken] = pushNotification();
   const [currentStep, setCurrentStep] = useState(0);
-  const steps = ['Address Info', 'College Info'];
+  const steps = ['Personal Info', 'College Info'];
   const navigation = useNavigation();
   const [regions, setRegions] = useState([]);
   const [colleges, setColleges] = useState([]);
@@ -38,6 +38,7 @@ const FormWizard = () => {
   const [collegeValue, setCollegeValue] = useState(null);
   const [yearValue, setYearValue] = useState(null);
   const [heslbValue, setHeslbValue] = useState(null);
+  const [genderValue, setGenderValue] = useState(null);
   const [firstname, setFirstname] = useState(null);
   const [middlename, setMiddlename] = useState(null);
   const [lastname, setLastname] = useState(null);
@@ -110,7 +111,9 @@ const FormWizard = () => {
         if (!idnumber) {
           notification("NIDA Number field required !!! 😡😡😡");
         }
-        if (!regionId) {
+        if (!genderValue) {
+          notification("Gender field required !!! 😡😡😡");
+        } else if (!regionId) {
           notification("Region field required !!! 😡😡😡");
         } else if (!districtId) {
           notification("District field required !!! 😡😡😡");
@@ -229,6 +232,11 @@ const FormWizard = () => {
     { label: '5', value: '5' },
   ];
 
+  const genderData = [
+    { label: 'Male', value: '1' },
+    { label: 'Female', value: '2' },
+  ];
+
   const heslbData = [
     { label: 'Yes', value: '1' },
     { label: 'No', value: '2' },
@@ -261,6 +269,7 @@ const FormWizard = () => {
     setIsLoading(true);
     var new_date = formatDateString(residence);
     const formData = new FormData();
+    formData.append('gender_id', genderValue);
     formData.append('id_number', idnumber);
     formData.append('region_id', regionId);
     formData.append('district_id', districtId);
@@ -340,6 +349,27 @@ const FormWizard = () => {
           <View style={styles.formContainer}>
             {currentStep === 0 &&
               <View>
+                <View  style={{ paddingTop: 10}}>
+              <Text style={styles.textlabel}>Gender</Text>
+              <Dropdown
+                style={styles.dropdown}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.selectedTextStyle}
+                iconStyle={styles.iconStyle}
+                data={genderData}
+                maxHeight={300}
+                labelField="label"
+                valueField="value"
+                placeholder="Select Gender"
+                value={genderValue}
+                onChange={item => {
+                    setGenderValue(item.value);
+                }}
+                renderRightIcon={() => (
+                     <AntDesign style={styles.icon} color="black" name="down" size={12} />
+                )}
+              />
+              </View>
                 <FormInput placeholder="ID number (NIDA Number)" label="NIDA number" 
                  value={idnumber}
                  iconType="font-awesome"

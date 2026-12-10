@@ -24,6 +24,7 @@ const InternRegistrationScreen = () => {
   const [hospitalId, setHospitalId] = useState(null);
   const [professionals, setProfessionals] = useState([]);
   const [professional, setProfessional] = useState(null);
+  const [genderValue, setGenderValue] = useState(null);
   const [nidaNumber, setNidaNumber] = useState(null);
   const [pdfFile, setPdfFile] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -76,6 +77,11 @@ const InternRegistrationScreen = () => {
       label: item.name,
       value: item.name,
     }));
+
+  const genderData = [
+    { label: 'Male', value: '1' },
+    { label: 'Female', value: '2' },
+  ];
 
   const formatDateString = (dateString) => {
     const date = new Date(dateString);
@@ -134,6 +140,10 @@ const InternRegistrationScreen = () => {
       notification("Professional field is required!");
       return;
     }
+    if (!genderValue) {
+      notification("Gender field is required!");
+      return;
+    }
     if (!nidaNumber) {
       notification("NIDA Number field is required!");
       return;
@@ -147,6 +157,7 @@ const InternRegistrationScreen = () => {
     const formData = new FormData();
     formData.append('hospital_id', hospitalId);
     formData.append('professional', professional);
+    formData.append('gender_id', genderValue);
     formData.append('nida_number', nidaNumber);
     formData.append('start_date', formatDateString(startDate));
     formData.append('end_date', formatDateString(endDate));
@@ -279,6 +290,26 @@ const InternRegistrationScreen = () => {
                 onChange={onEndDateChange}
               />
             )}
+          </View>
+
+          <View style={{ paddingTop: 10 }}>
+            <Text style={styles.textlabel}>Gender</Text>
+            <Dropdown
+              style={styles.dropdown}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.selectedTextStyle}
+              iconStyle={styles.iconStyle}
+              data={genderData}
+              maxHeight={300}
+              labelField="label"
+              valueField="value"
+              placeholder="Select Gender"
+              value={genderValue}
+              onChange={item => setGenderValue(item.value)}
+              renderRightIcon={() => (
+                <AntDesign style={styles.icon} color="black" name="down" size={12} />
+              )}
+            />
           </View>
 
           <FormInput
