@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import AppNavigation from './navigations/AppNavigation';
 import Toast from 'react-native-toast-message';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import React, { useEffect } from 'react';
 import pushNotification from './pushNotification';
@@ -57,7 +58,10 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
       <LanguageProvider>
       <AuthProvider>
+      {/* Inside Language/Auth so sheet content can use their contexts */}
+      <BottomSheetModalProvider>
       <AppNavigation />
+      </BottomSheetModalProvider>
       </AuthProvider>
       <Toast />
       </LanguageProvider>

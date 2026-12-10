@@ -13,6 +13,7 @@ import {
   Dimensions,
   TouchableOpacity,
   ScrollView,
+  Image,
 } from "react-native";
 import Icon from '../components/Icon';
 import { BottomSheet } from "react-native-btr";
@@ -47,7 +48,9 @@ const LoanApplicationScreen = ({ route }) => {
     device_name,
     device_id,
     initial_deposit,
+    partner,
   } = route.params;
+  const bankName = partner?.abbreviation ?? null;
 
   // ------------------ STATE ------------------
   const [totalAmount, setTotalAmount] = useState(0);
@@ -78,11 +81,6 @@ const LoanApplicationScreen = ({ route }) => {
     pn: null,
     status: false,
   });
-  const [banks, setBanks] = useState([
-    { label: "CRDB", value: "CRDB" },
-    { label: "NMB", value: "NMB" },
-  ]);
-  const [bankId, setBankId] = useState(null);
   const [accountNumber,setAccountNumber] = useState("");
 
   // ------------------ API CALLS ------------------
@@ -136,10 +134,10 @@ const LoanApplicationScreen = ({ route }) => {
         type: "error",
         text1: "Please select Agent",
       });
-      if (!bankId) 
+      if (!bankName) 
          return Toast.show({
         type: "error",
-        text1: "Please select Bank",
+        text1: "Please select Partner",
       });
       if (!accountNumber) 
          return Toast.show({
@@ -153,7 +151,7 @@ const LoanApplicationScreen = ({ route }) => {
           amount: request_amount,
           plan: plan_applied ?? 1,
           agent_id: agentValue,
-          bank_name: bankId,
+          bank_name: bankName,
           account_number: accountNumber,
           // guarantor1fs: guarantor1.fs,
           // guarantor1rs: guarantor1.rs,
@@ -320,20 +318,19 @@ console.log('error',error);
                 )
               }
              
-                <Dropdown
-                style={styles.dropdown}
-                data={banks}
-                search
-                labelField="label"
-                valueField="value"
-                placeholder={t("bank_name")}
-                searchPlaceholder="Search..."
-                value={bankId}
-                onChange={(item) => setBankId(item.value)}
-                renderRightIcon={() => (
-                  <AntDesign color="black" name="down" size={12} />
-                )}
-              />
+              {partner && (
+                <>
+                  <Text style={styles.guarantorHeader}>{t("partner")}</Text>
+                  <View style={styles.partnerRow}>
+                    {partner.logo_url ? (
+                      <Image source={{ uri: partner.logo_url }} style={styles.partnerLogo} />
+                    ) : null}
+                    <Text style={styles.partnerName} numberOfLines={2} ellipsizeMode="tail">
+                      {partner.name} ({partner.abbreviation})
+                    </Text>
+                  </View>
+                </>
+              )}
             
               <View style={{ marginTop: 20}}>
               <NewForm
@@ -501,6 +498,30 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     color: "#272F3B",
+  },
+  partnerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    minHeight: 50,
+    borderWidth: 1,
+    borderColor: "#272F3B",
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    marginTop: 10,
+  },
+  partnerLogo: {
+    width: 32,
+    height: 32,
+    resizeMode: "contain",
+  },
+  partnerName: {
+    flex: 1,
+    flexShrink: 1,
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#111827",
   },
   dropdown: {
     height: 50,

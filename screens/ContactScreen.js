@@ -21,17 +21,41 @@ const ContactScreen = () => {
     {
       id: 2,
       title: 'Call Us',
-      description: '+255 787 971 971',
+      description: '+255 727 995 566',
       icon: 'phone',
       type: 'font-awesome',
       action: () => {
         // Initiate phone call
-        const phoneNumber = 'tel:+255787971971';
+        const phoneNumber = 'tel:+255727995566';
         Linking.openURL(phoneNumber);
       }
     },
     {
       id: 3,
+      title: 'Call Us',
+      description: '+255 727 766 566',
+      icon: 'phone',
+      type: 'font-awesome',
+      action: () => {
+        // Initiate phone call
+        const phoneNumber = 'tel:+255727766566';
+        Linking.openURL(phoneNumber);
+      }
+    },
+    {
+      id: 4,
+      title: 'Call Us',
+      description: '+255 727 566 577',
+      icon: 'phone',
+      type: 'font-awesome',
+      action: () => {
+        // Initiate phone call
+        const phoneNumber = 'tel:+255727566577';
+        Linking.openURL(phoneNumber);
+      }
+    },
+    {
+      id: 5,
       title: 'Email Us',
       description: 'info@eldizerfinance.co.tz',
       icon: 'email',
@@ -43,7 +67,7 @@ const ContactScreen = () => {
       }
     },
     {
-      id: 4,
+      id: 6,
       title: 'Working Hours',
       description: 'Monday - Friday: 8:00 AM - 5:00 PM\nSaturday: 9:00 AM - 1:00 PM\nSunday: Closed',
       icon: 'clock-time-four-outline',

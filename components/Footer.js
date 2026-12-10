@@ -166,10 +166,10 @@ const Footer = () => {
           </TouchableOpacity>
         </View>
         
-        <View style={styles.brandContainer}>
+        {/* <View style={styles.brandContainer}>
           <Text style={styles.brandText}>This App is Owned By</Text>
           <Text style={styles.brandName}>El-dizer Financial Service</Text>
-        </View>
+        </View> */}
       </View>
     </SafeAreaView>
   );

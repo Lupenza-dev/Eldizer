@@ -1,23 +1,23 @@
-import React, { useContext, useState } from 'react';
-import { Slider } from 'react-native-elements';
-import Icon from './Icon';
+import React, { useState } from 'react';
+import Slider from '@react-native-community/slider';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../utils/LanguageContext';
-import { AuthContext } from '../context/AuthContext';
 
+export const MIN_LOAN_AMOUNT = 40000;
+const STEP = 10000;
 
-const LoanAppSlider = ({ onApply }) => {
-  const [value, setValue] = useState(40000);
-  const { customer } = useContext(AuthContext);
+const LoanAppSlider = ({ maxAmount, onApply }) => {
+  const max = Math.max(MIN_LOAN_AMOUNT, Number(maxAmount) || MIN_LOAN_AMOUNT);
+  const [value, setValue] = useState(MIN_LOAN_AMOUNT);
   const { t } = useLanguage();
+
   return (
     <>
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <View style={styles.upperContainer}>
             <Text style={styles.uppertextHeader}>{t('fast_loan')}</Text>
-            <Text style={styles.upperSubText}>{t('from')} 40,000 - {customer?.customer_type === 2 ? "1,000,000" : "200,000"}</Text>
+            <Text style={styles.upperSubText}>{t('from')} {MIN_LOAN_AMOUNT.toLocaleString()} - {max.toLocaleString()}</Text>
           </View>
           <View style={styles.loanValue}>
             <Text style={styles.loanText}>{value.toLocaleString()}</Text>
@@ -25,47 +25,40 @@ const LoanAppSlider = ({ onApply }) => {
 
         </View>
 
-        <View style={{ padding: 5 }}>
+        <View style={styles.sliderWrap}>
+          {/* Uncontrolled: parent remounts via `key` when the partner changes */}
           <Slider
-            value={value}
-            onValueChange={setValue}
-            maximumValue={customer?.customer_type === 2 ? 1000000 : 200000}
-            minimumValue={40000}
-            step={10000}
-            minimumTrackTintColor="#FFFFFF"
-            maximumTrackTintColor="#000000"
-
-            trackStyle={{ height: 10, backgroundColor: 'transparent' }}
-            thumbStyle={{ height: 20, width: 20, backgroundColor: 'transparent' }}
-            thumbProps={{
-              children: (
-                <Icon
-                  name="circle"
-                  type="font-awesome"
-                  size={10}
-                  reverse
-                  containerStyle={{ bottom: 11, right: 20, left: -10 }}
-                  color="#272F3B"
-                />
-              ),
-            }}
+            style={styles.slider}
+            value={MIN_LOAN_AMOUNT}
+            onValueChange={(v) => setValue(Math.min(max, Math.round(v / STEP) * STEP))}
+            minimumValue={MIN_LOAN_AMOUNT}
+            maximumValue={max}
+            step={STEP}
+            tapToSeek
+            disabled={max <= MIN_LOAN_AMOUNT}
+            minimumTrackTintColor="#272F3B"
+            maximumTrackTintColor="#d1d5db"
+            thumbTintColor="#272F3B"
           />
-        </View>
-
-        <View>
-
         </View>
       </View>
       <TouchableOpacity activeOpacity={0.9} style={styles.buttonStyle} onPress={() => onApply(value)}>
-        <Text style={styles.buttonText}> <Text>{t('apply_loan')}  {value.toLocaleString()}</Text></Text>
+        <Text style={styles.buttonText}>{t('apply_loan')}  {value.toLocaleString()}</Text>
       </TouchableOpacity>
     </>
   );
 };
 
 const styles = StyleSheet.create({
+  sliderWrap: {
+    paddingHorizontal: 8,
+    paddingVertical: 12,
+  },
+  slider: {
+    width: '100%',
+    height: 40,
+  },
   container: {
-    height: 160,
     borderWidth: 2,
     borderColor: "#272F3B",
     justifyContent: 'space-between',
